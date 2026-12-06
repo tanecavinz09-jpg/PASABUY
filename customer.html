@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer | Online Pasabuy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="costumer.css">
+  <link rel="stylesheet" href="dashboard.css?v=7">
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="customer.html">PASA<span>BUY</span><img src="png.jpg" alt="Online Pasabuy logo"></a>
+    <div class="right">
+      <span id="who"></span>
+      <button class="btn small ghost" id="logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="wrap dashboard-wrap customer-wrap">
+    <section class="dashboard-heading">
+      <div>
+        <p class="eyebrow">YOUR SHOPPING WORKSPACE</p>
+        <h1>Shopping dashboard</h1>
+        <p>Post a request and follow every update from your pasabuyer.</p>
+      </div>
+      <div class="board-stats" aria-label="Request summary">
+        <div class="stat"><span>Open</span><b id="countOpen">0</b></div>
+        <div class="stat"><span>In progress</span><b id="countActive">0</b></div>
+        <div class="stat"><span>Delivered</span><b id="countDone">0</b></div>
+      </div>
+    </section>
+
+    <div class="customer-grid">
+      <section class="card request-form-panel" aria-labelledby="newRequestTitle">
+        <p class="eyebrow">START A SHOPPING RUN</p>
+        <h2 id="newRequestTitle">New request</h2>
+        <p class="panel-intro">Tell your pasabuyer what to find and where to bring it.</p>
+        <form id="reqForm">
+          <label class="form-field" for="item">
+            <span>What do you need?</span>
+            <div class="autocomplete-control">
+              <input id="item" type="text" aria-autocomplete="list" aria-controls="itemOptions" aria-expanded="false" placeholder="Choose or type an item" autocomplete="off" required>
+              <datalist id="itemSuggestions">
+                <option value="Choco Mucho"></option>
+                <option value="Milk"></option>
+                <option value="Rice"></option>
+                <option value="Eggs"></option>
+                <option value="Bread"></option>
+                <option value="Cooking oil"></option>
+                <option value="Coffee"></option>
+                <option value="Instant noodles"></option>
+                <option value="Mineral water"></option>
+                <option value="Groceries"></option>
+                <option value="Food and drinks"></option>
+                <option value="Medicine"></option>
+              </datalist>
+              <div id="itemOptions" class="autocomplete-menu" role="listbox" hidden></div>
+            </div>
+          </label>
+          <label class="form-field" for="store">
+            <span>Store or place</span>
+            <div class="autocomplete-control">
+              <input id="store" type="text" aria-autocomplete="list" aria-controls="storeOptions" aria-expanded="false" placeholder="Type or choose a store / branch" autocomplete="off" required>
+              <datalist id="storeSuggestions">
+                <option value="SM City Dasmariñas"></option>
+                <option value="Robinsons Place Dasmariñas"></option>
+                <option value="The District Imus"></option>
+                <option value="WalterMart Dasmariñas"></option>
+                <option value="Puregold Dasmariñas"></option>
+                <option value="Savemore Market Paliparan"></option>
+                <option value="SM City Batangas"></option>
+                <option value="Robinsons Lipa"></option>
+                <option value="WalterMart Tanauan"></option>
+                <option value="Puregold Santa Rosa"></option>
+                <option value="SM City Santa Rosa"></option>
+                <option value="SM City San Pablo"></option>
+                <option value="Super 8 Grocery"></option>
+                <option value="Dali Everyday Grocery"></option>
+                <option value="Alfamart"></option>
+                <option value="7-Eleven"></option>
+                <option value="Uncle John's"></option>
+                <option value="Lawson"></option>
+                <option value="Miniso"></option>
+                <option value="Watsons"></option>
+                <option value="Mercury Drug"></option>
+                <option value="Southstar Drug"></option>
+                <option value="Jollibee"></option>
+                <option value="McDonald's"></option>
+                <option value="Chowking"></option>
+                <option value="KFC"></option>
+                <option value="National Book Store"></option>
+                <option value="Public market"></option>
+                <option value="Any nearby store"></option>
+              </datalist>
+              <div id="storeOptions" class="autocomplete-menu" role="listbox" hidden></div>
+            </div>
+          </label>
+          <div class="row">
+            <label class="form-field" for="budget">
+              <span>Budget (&#8369;)</span>
+              <input id="budget" type="number" min="1" placeholder="500" required>
+            </label>
+            <label class="form-field" for="province">
+              <span>Province / Region</span>
+              <div class="autocomplete-control">
+                <input id="province" type="text" aria-autocomplete="list" aria-controls="provinceOptions" aria-expanded="false" placeholder="Choose or type a province / region" autocomplete="address-level1" required>
+                <datalist id="provinceSuggestions"></datalist>
+                <div id="provinceOptions" class="autocomplete-menu" role="listbox" hidden></div>
+              </div>
+            </label>
+          </div>
+          <div class="row address-row">
+            <label class="form-field" for="city">
+              <span>City / Municipality</span>
+              <div class="autocomplete-control">
+                <input id="city" type="text" aria-autocomplete="list" aria-controls="cityOptions" aria-expanded="false" placeholder="Choose or type a city / municipality" autocomplete="address-level2" required>
+                <datalist id="citySuggestions"></datalist>
+                <div id="cityOptions" class="autocomplete-menu" role="listbox" hidden></div>
+              </div>
+            </label>
+            <label class="form-field" for="barangay">
+              <span>Barangay</span>
+              <div class="autocomplete-control">
+                <input id="barangay" type="text" aria-autocomplete="list" aria-controls="barangayOptions" aria-expanded="false" placeholder="Choose or type a barangay" autocomplete="address-level3" required>
+                <datalist id="barangaySuggestions"></datalist>
+                <div id="barangayOptions" class="autocomplete-menu" role="listbox" hidden></div>
+              </div>
+            </label>
+          </div>
+          <p id="addressStatus" class="address-status" role="status" aria-live="polite">Loading Philippine location suggestions. You can type any address manually.</p>
+          <label class="form-field" for="addr">
+            <span>House number, street, and subdivision</span>
+            <input id="addr" type="text" placeholder="e.g. 123 Main Street, Green Homes" autocomplete="street-address" required>
+          </label>
+          <label class="form-field" for="notes">
+            <span>Notes <small>Optional</small></span>
+            <textarea id="notes" rows="3" placeholder="Size, color, preferred alternatives..."></textarea>
+          </label>
+          <button class="btn submit-request" type="submit">Post request <span aria-hidden="true">&#8594;</span></button>
+        </form>
+      </section>
+
+      <section class="board-section customer-board" aria-labelledby="customerBoardTitle">
+        <div class="board-heading">
+          <div>
+            <p class="eyebrow">REQUEST BOARD</p>
+            <h2 id="customerBoardTitle">Your requests</h2>
+          </div>
+          <span class="board-count" id="boardCount">0 requests</span>
+        </div>
+        <div class="filter-tabs" role="group" aria-label="Filter your requests">
+          <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-tab" type="button" data-filter="open" aria-pressed="false">Open</button>
+          <button class="filter-tab" type="button" data-filter="accepted" aria-pressed="false">In progress</button>
+          <button class="filter-tab" type="button" data-filter="delivered" aria-pressed="false">Delivered</button>
+        </div>
+        <div id="list" class="list request-board" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section class="shop-catalog card" aria-labelledby="shopCatalogTitle">
+      <div class="board-heading">
+        <div>
+          <p class="eyebrow">SHOP</p>
+          <h2 id="shopCatalogTitle">Choose a product</h2>
+        </div>
+        <span class="catalog-note">Representative product photos and sample prices only. Confirm the exact item and stock with the shop.</span>
+      </div>
+      <p id="catalogStatus" class="catalog-status" role="status" aria-live="polite">Loading products...</p>
+      <div id="productCatalog" class="product-catalog"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="gps-tracker.js"></script>
+  <script src="customer.js?v=8"></script>
+</body>
+</html>
